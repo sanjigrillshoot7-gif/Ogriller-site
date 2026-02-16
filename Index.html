@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'Griller - Restaurant Burgers & Grillades</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Archivo+Black&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* RESET COMPLET */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        :root {
+            --orange: #FF8C00;
+            --orange-dark: #E67E00;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --gray-light: #f8f8f8;
+            --gray: #e5e5e5;
+            --text-gray: #666;
+        }
+        
+        html { 
+            overflow-x: hidden; 
+            width: 100%; 
+        }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            color: var(--black); 
+            background: var(--white); 
+            overflow-x: hidden; 
+            width: 100%; 
+        }
+        
+        /* NAVIGATION FIXED */
+        nav { 
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            right: 0;
+            width: 100%; 
+            background: rgba(26, 26, 26, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%; 
+            z-index: 9999;
+        }
+        
+        nav ul { 
+            list-style: none; 
+            display: flex; 
+            justify-content: center; 
+            gap: 2rem; 
+            flex-wrap: wrap; 
+        }
+        
+        nav a { 
+            text-decoration: none; 
+            color: var(--white); 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            font-weight: 700; 
+            transition: opacity 0.3s; 
+        }
+        
+        nav a:hover { 
+            opacity: 0.7; 
+        }
+        
+        /* HERO SECTION - IMAGE DE FOND + OVERLAY */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=2000') no-repeat center center/cover !important;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 5% 3rem 5%;
+        }
+        
+        .hero-content {
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        /* TITRE EN BLANC - MONTSERRAT */
+        .hero-section h1 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 900; 
+            font-size: 7rem; 
+            color: var(--white); 
+            margin-bottom: 1.5rem; 
+            letter-spacing: 8px; 
+            line-height: 1; 
+            text-transform: uppercase; 
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        
+        /* SOUS-TITRE EN BLANC */
+        .hero-subtitle { 
+            font-size: 1.8rem; 
+            color: var(--white); 
+            font-weight: 700; 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            margin-bottom: 3rem; 
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        
+        /* CONTENEUR DES BOUTONS */
+        .delivery-buttons { 
+            display: flex; 
+            flex-direction: column;
+            gap: 1.2rem; 
+            align-items: center;
+            width: 100%;
+        }
+        
+        /* BOUTONS - 85% DE LARGEUR */
+        .delivery-btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center;
+            gap: 0.8rem; 
+            padding: 1.2rem 2rem; 
+            width: 85%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1); 
+            color: var(--white); 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1rem; 
+            border-radius: 50px; 
+            border: 2px solid rgba(255, 255, 255, 0.3); 
+            backdrop-filter: blur(10px); 
+            transition: all 0.3s ease;
+        }
+        
+        .delivery-btn:hover { 
+            background: rgba(255, 255, 255, 0.2); 
+            border-color: rgba(255, 255, 255, 0.6); 
+            transform: translateY(-3px);
+        }
+        
+        /* BOUTON TÉLÉPHONE - ORANGE */
+        .call-btn { 
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark)); 
+            border-color: var(--orange);
+        }
+        
+        /* SECTIONS */
+        section { 
+            padding: 4rem 5%; 
+        }
+        
+        section:nth-child(even) { 
+            background: var(--gray-light); 
+        }
+        
+        .section-title { 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 3rem; 
+            color: var(--black); 
+            text-align: center; 
+            margin-bottom: 0.5rem; 
+            text-transform: uppercase; 
+        }
+        
+        .section-subtitle { 
+            text-align: center; 
+            color: var(--text-gray); 
+            font-size: 1rem; 
+            margin-bottom: 3rem; 
+            font-weight: 500; 
+        }
+        
+        /* ABOUT */
+        .about-content { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--white); 
+            padding: 2.5rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+        }
+        
+        .about-content p { 
+            font-size: 1.05rem; 
+            line-height: 1.7; 
+            color: var(--text-gray); 
+            margin-bottom: 1rem; 
+            font-weight: 500; 
+        }
+        
+        .about-content strong { 
+            color: var(--black); 
+            font-weight: 700; 
+        }
+        
+        /* MENU */
+        .menu-container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+        }
+        
+        .menu-category { 
+            margin-bottom: 4rem; 
+        }
+        
+        .menu-category h3 { 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 2.2rem; 
+            color: var(--white); 
+            background: var(--orange); 
+            padding: 1.2rem 1.5rem; 
+            text-align: center; 
+            margin-bottom: 2rem; 
+            text-transform: uppercase; 
+        }
+        
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 1.5rem; 
+        }
+        
+        .menu-item { 
+            background: var(--white); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08); 
+            transition: all 0.2s; 
+            border-left: 4px solid var(--orange); 
+        }
+        
+        .menu-item:hover { 
+            box-shadow: 0 6px 24px rgba(0,0,0,0.12); 
+            transform: translateY(-3px); 
+        }
+        
+        .menu-item-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 0.6rem; 
+        }
+        
+        .menu-item h4 { 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1.2rem; 
+            color: var(--black); 
+            text-transform: uppercase; 
+        }
+        
+        .menu-price { 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1.2rem; 
+            color: var(--orange); 
+        }
+        
+        .menu-description { 
+            color: var(--text-gray); 
+            font-size: 0.9rem; 
+            line-height: 1.4; 
+            font-weight: 500; 
+        }
+        
+        .menu-note { 
+            background: var(--gray-light); 
+            padding: 1rem; 
+            margin-top: 1.5rem; 
+            border-radius: 8px; 
+            border-left: 4px solid var(--orange); 
+            font-weight: 600; 
+            text-align: center; 
+            color: var(--black); 
+            font-size: 0.95rem; 
+        }
+        
+        /* INFO */
+        .info-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        
+        .info-box { 
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 8px; 
+            text-align: center; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+        }
+        
+        .info-box h3 { 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1.6rem; 
+            color: var(--orange); 
+            margin-bottom: 1.2rem; 
+            text-transform: uppercase; 
+        }
+        
+        .info-box p { 
+            color: var(--text-gray); 
+            font-size: 0.95rem; 
+            line-height: 1.7; 
+            font-weight: 500; 
+        }
+        
+        .info-box a { 
+            color: var(--text-gray); 
+            text-decoration: none; 
+            transition: color 0.2s; 
+        }
+        
+        .info-box a:hover { 
+            color: var(--orange); 
+        }
+        
+        .hours-list { 
+            list-style: none; 
+            text-align: left; 
+        }
+        
+        .hours-list li { 
+            padding: 0.7rem 0; 
+            border-bottom: 1px solid var(--gray); 
+            font-weight: 600; 
+            display: flex; 
+            justify-content: space-between; 
+            color: var(--text-gray); 
+            font-size: 0.9rem; 
+        }
+        
+        .hours-list li:last-child { 
+            border-bottom: none; 
+        }
+        
+        .hours-list .day { 
+            color: var(--black); 
+            font-weight: 700; 
+        }
+        
+        .closed { 
+            color: #999; 
+            font-style: italic; 
+        }
+        
+        /* CONTACT FORM */
+        .contact-form { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: var(--white); 
+            padding: 2.5rem; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+        }
+        
+        .form-group { 
+            margin-bottom: 1.2rem; 
+        }
+        
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.4rem; 
+            color: var(--black); 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            font-weight: 700; 
+        }
+        
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select { 
+            width: 100%; 
+            padding: 0.9rem; 
+            border: 2px solid var(--gray); 
+            background: var(--white); 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 0.95rem; 
+            color: var(--black); 
+            transition: border-color 0.2s; 
+            border-radius: 4px; 
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus { 
+            outline: none; 
+            border-color: var(--orange); 
+        }
+        
+        .form-group textarea { 
+            resize: vertical; 
+            min-height: 100px; 
+        }
+        
+        .form-row { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 1.2rem; 
+        }
+        
+        .submit-btn { 
+            width: 100%; 
+            padding: 1.1rem; 
+            background: var(--orange); 
+            color: var(--white); 
+            border: none; 
+            font-family: 'Archivo Black', sans-serif; 
+            font-size: 1rem; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            transition: background 0.2s; 
+            border-radius: 4px; 
+        }
+        
+        .submit-btn:hover { 
+            background: var(--orange-dark); 
+        }
+        
+        /* FOOTER */
+        footer { 
+            background: var(--black); 
+            color: var(--white); 
+            padding: 2rem 5%; 
+            text-align: center; 
+        }
+        
+        footer p { 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            opacity: 0.9; 
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-section h1 { 
+                font-size: 3.5rem; 
+                letter-spacing: 4px; 
+            }
+            
+            .hero-subtitle { 
+                font-size: 1.2rem; 
+                letter-spacing: 2px; 
+            }
+            
+            nav ul { 
+                gap: 1rem; 
+            }
+            
+            nav a { 
+                font-size: 0.8rem; 
+            }
+            
+            section { 
+                padding: 2.5rem 5%; 
+            }
+            
+            .section-title { 
+                font-size: 2.2rem; 
+            }
+            
+            .menu-category h3 { 
+                font-size: 1.8rem; 
+            }
+            
+            .menu-grid { 
+                grid-template-columns: 1fr; 
+            }
+            
+            .form-row { 
+                grid-template-columns: 1fr; 
+            }
+            
+            .info-grid { 
+                grid-template-columns: 1fr; 
+            }
+            
+            .hero-section { 
+                padding: 6rem 1rem 3rem 1rem; 
+            }
+            
+            .delivery-btn {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À Propos</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#infos">Infos</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="accueil" class="hero-section">
+        <div class="hero-content">
+            <h1>O'GRILLER</h1>
+            <p class="hero-subtitle">BURGERS & GRILLADES</p>
+            <div class="delivery-buttons">
+                <a href="tel:0983858789" class="delivery-btn call-btn">📞 09 83 85 87 89</a>
+                <a href="https://www.ubereats.com/fr/store/ogriller/mhnRxbFqSY2o2CLbwmcprA?srsltid=AfmBOopkRZdr3fjickrIGDrCk8y9aBzNVvia8UE9soIi8N11PZCqg37j" target="_blank" class="delivery-btn">🛵 Uber Eats</a>
+                <a href="https://deliveroo.fr/fr/menu/lille/roubaix-wattrelos/ogriller-wattrelos" target="_blank" class="delivery-btn">🛵 Deliveroo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="apropos">
+        <h2 class="section-title">À PROPOS</h2>
+        <p class="section-subtitle">Découvrez O'Griller</p>
+        <div class="about-content">
+            <p><strong>O'Griller, votre destination street food à Wattrelos.</strong> Nous proposons une carte complète de burgers généreux, de grillades savoureuses et d'assiettes copieuses préparées avec soin.</p>
+            <p>Notre engagement : des produits frais, des recettes maison et des portions qui satisfont tous les appétits. Que vous soyez amateur de burgers, de wings ou d'escalopes, vous trouverez votre bonheur chez nous.</p>
+            <p><strong>Commande sur place ou à emporter.</strong> Rejoignez-nous au 29 Place Jean Delvainquière à Wattrelos.</p>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">NOTRE MENU</h2>
+        <p class="section-subtitle">Découvrez notre sélection</p>
+        <div class="menu-container">
+            
+            <div class="menu-category">
+                <h3>NOS ASSIETTES</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>L'IMPÉRIALE</h4><span class="menu-price">16.90€</span></div><p class="menu-description">5 wings, 2 escalopes, 1 cuisse, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>L'ESCALOPE</h4><span class="menu-price">16.90€</span></div><p class="menu-description">5 escalopes, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>BOX VALUE</h4><span class="menu-price">13.90€</span></div><p class="menu-description">2 cuisses, 3 wings, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LA SPORTIVE</h4><span class="menu-price">12.90€</span></div><p class="menu-description">3 escalopes, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LA FRAÎCHEUR</h4><span class="menu-price">15.90€</span></div><p class="menu-description">Salade verte, tomates, olives, 2 escalopes, mini wrap</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>WINGS LOVE</h4><span class="menu-price">27.90€</span></div><p class="menu-description">1kg de wings, 3 frites, une bouteille</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>TENDERS LOVE</h4><span class="menu-price">27.90€</span></div><p class="menu-description">1kg de tenders, 3 frites, une bouteille</p></div>
+                </div>
+                <div class="menu-note">Accompagnement au choix : Frites - Riz ou Gratin</div>
+            </div>
+
+            <div class="menu-category">
+                <h3>NOS BURGERS</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>BLACK BURGER</h4><span class="menu-price">12€</span></div><p class="menu-description">Steak, poulet pané, œuf, cheddar, sauce spéciale</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>RED PEPPER</h4><span class="menu-price">11€</span></div><p class="menu-description">Steak, sauce poivre, bacon, cheddar, oignons rouges, œuf</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE HULK</h4><span class="menu-price">14.50€</span></div><p class="menu-description">Steak 180gr, escalope, galette, cheddar, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE GAMOS</h4><span class="menu-price">16.50€</span></div><p class="menu-description">2 steaks 180gr, 2 escalopes, galette, 4 cheddar, bacon</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE NAPOLITAIN</h4><span class="menu-price">10.90€</span></div><p class="menu-description">Steak, œuf, bacon, mozzarella, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>JIJI BURGER</h4><span class="menu-price">13€</span></div><p class="menu-description">Poulet pané, cheddar, bacon, omelette de lardon, pesto</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE VOLCANO</h4><span class="menu-price">13€</span></div><p class="menu-description">Escalope, steak, galette, poulet pané, 3 cheddars, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE BEUR'GEUR</h4><span class="menu-price">12€</span></div><p class="menu-description">Escalope, omelette viande hachée, cheddar, bacon, galette</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE SIGNATURE</h4><span class="menu-price">12€</span></div><p class="menu-description">Steak haché, cheddar, escalope, bacon, œuf</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE SEGUIN</h4><span class="menu-price">9.90€</span></div><p class="menu-description">2 steaks, chèvre, miel, bacon, oignons confits, cheddar</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE GRILL OEUF</h4><span class="menu-price">7.50€</span></div><p class="menu-description">Escalope, œuf, crudités, cheddar</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE HAT TRICK</h4><span class="menu-price">9.90€</span></div><p class="menu-description">3 steaks, bacon, oignons frits, 3 cheddars</p></div>
+                </div>
+                <div class="menu-note">Frites + Boisson +2.50€ | Riz + Boisson +3€ | Gratin + Boisson +3€</div>
+            </div>
+
+            <div class="menu-category">
+                <h3>WRAPS</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE SUPRÊME</h4><span class="menu-price">7.50€</span></div><p class="menu-description">Escalope, steak, cheddar, crudités + galette</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE BIG G</h4><span class="menu-price">6€</span></div><p class="menu-description">Escalope, cheddar, crudités + galette</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE BIG ZAK</h4><span class="menu-price">5.50€</span></div><p class="menu-description">Steak, cheddar, crudités + steak + cheddar</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>CHICKEN TIKKA</h4><span class="menu-price">9.50€</span></div><p class="menu-description">Escalope, tenders pané, cheddar, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE CRISPY</h4><span class="menu-price">7.50€</span></div><p class="menu-description">Tenders pané, galette, cheddar, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE PÂTÉ DE CRABE</h4><span class="menu-price">8.50€</span></div><p class="menu-description">Double steaks, cheddar, galette, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE FISH</h4><span class="menu-price">5.50€</span></div><p class="menu-description">Fish, cheddar, crudités</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LE VÉGÉ</h4><span class="menu-price">5.50€</span></div><p class="menu-description">Steak végé, galette, cheddar, crudités</p></div>
+                </div>
+                <div class="menu-note">En menu : Frites & Boisson +2.50€ | Riz + Boisson +3€ | Gratin + Boisson +3€</div>
+            </div>
+
+            <div class="menu-category">
+                <h3>SALADES</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>SALADE VERTE</h4><span class="menu-price">6.90€</span></div><p class="menu-description">Salade, tomates, carottes, concombres, olives</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LA CÉSAR</h4><span class="menu-price">8.90€</span></div><p class="menu-description">Salade, tomates, concombres, olives, carottes, poulet, maïs, croûtons, œuf</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>LA BURRATA</h4><span class="menu-price">6.90€</span></div><p class="menu-description">Salade, tomates, burrata</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>CAMEMBERT RÔTI</h4><span class="menu-price">6.90€</span></div><p class="menu-description">Camembert rôti au four</p></div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>EXTRAS</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>NUGGETS X4</h4><span class="menu-price">3.90€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>ESCALOPE</h4><span class="menu-price">3.50€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>CUISSE POULET</h4><span class="menu-price">4€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>WINGS MAISON X5</h4><span class="menu-price">5.90€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>WINGS PANÉES X5</h4><span class="menu-price">5.90€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>TENDERS X4</h4><span class="menu-price">6.50€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>FRITES</h4><span class="menu-price">2.90€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>RIZ</h4><span class="menu-price">3.90€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>GRATIN</h4><span class="menu-price">3.90€</span></div></div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>BOISSONS & FRAPPES</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>CANETTE 33CL</h4><span class="menu-price">1.70€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>BOUTEILLE 50CL</h4><span class="menu-price">2.50€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>BOUTEILLE VERRE</h4><span class="menu-price">3.50€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>BOUTEILLE 1,25L</h4><span class="menu-price">3.90€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>FRAPPÉ BARBE À PAPA</h4><span class="menu-price">6.50€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>FRAPPÉ BUENO</h4><span class="menu-price">6.50€</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><h4>FRAPPÉ CERISE</h4><span class="menu-price">6.50€</span></div></div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>MENU ENFANT</h3>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><h4>MENU KID'S</h4><span class="menu-price">5€</span></div><p class="menu-description">4 nuggets OU hamburger OU fish burger + frites + boisson + surprise</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="infos">
+        <h2 class="section-title">INFORMATIONS</h2>
+        <p class="section-subtitle">Horaires & Contact</p>
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>HORAIRES</h3>
+                <ul class="hours-list">
+                    <li><span class="day">Lundi</span><span class="closed">Fermé</span></li>
+                    <li><span class="day">Mardi</span><span>11:30-14:30, 18:00-23:30</span></li>
+                    <li><span class="day">Mercredi</span><span>11:30-14:30, 18:00-23:30</span></li>
+                    <li><span class="day">Jeudi</span><span>11:30-14:30, 18:00-23:30</span></li>
+                    <li><span class="day">Vendredi</span><span>18:00-00:00</span></li>
+                    <li><span class="day">Samedi</span><span>11:30-14:30, 18:00-00:00</span></li>
+                    <li><span class="day">Dimanche</span><span>18:00-00:00</span></li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h3>ADRESSE</h3>
+                <p><a href="https://www.google.com/maps/place/29+Place+Jean+Delvainquière,+59150+Wattrelos" target="_blank">29 Place Jean Delvainquière<br>59150 Wattrelos<br>France</a></p>
+            </div>
+            <div class="info-box">
+                <h3>CONTACT</h3>
+                <p>Téléphone : <a href="tel:0983858789">09 83 85 87 89</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">CONTACT</h2>
+        <p class="section-subtitle">Nous écrire</p>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+                <div class="form-group"><label for="nom">Nom *</label><input type="text" id="nom" name="nom" required></div>
+                <div class="form-group"><label for="prenom">Prénom *</label><input type="text" id="prenom" name="prenom" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label for="email">Email *</label><input type="email" id="email" name="email" required></div>
+                <div class="form-group"><label for="tel">Téléphone *</label><input type="tel" id="tel" name="tel" required></div>
+            </div>
+            <div class="form-group">
+                <label for="sujet">Sujet *</label>
+                <select id="sujet" name="sujet" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="commande">Commande</option>
+                    <option value="reservation">Réservation</option>
+                    <option value="information">Information</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+            <div class="form-group"><label for="message">Message *</label><textarea id="message" name="message" placeholder="Votre message..." required></textarea></div>
+            <button type="submit" class="submit-btn">ENVOYER</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 O'Griller - Tous droits réservés | 29 Place Jean Delvainquière, 59150 Wattrelos</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); }));
+        function handleSubmit(e) { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target).entries()); alert(`Merci ${d.prenom} ${d.nom} ! Votre message concernant "${d.sujet}" a été reçu. Nous vous répondrons à ${d.email}.`); e.target.reset(); }
+    </script>
+</body>
+</html>
